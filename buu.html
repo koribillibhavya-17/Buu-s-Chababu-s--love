@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buu & Mamma's 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg,#ffdde1,#ee9ca7);
+  color: white;
+  text-align: center;
+}
+
+/* pages */
+.page { display:none; padding:40px; }
+.active { display:block; }
+
+/* headings */
+h1 {
+  font-family:'Great Vibes', cursive;
+  font-size:50px;
+}
+
+/* button */
+button {
+  padding:12px 25px;
+  border:none;
+  border-radius:25px;
+  background:white;
+  color:#ff4d6d;
+  font-weight:bold;
+  cursor:pointer;
+  margin:10px;
+}
+button:hover { transform:scale(1.1); }
+
+/* hearts */
+.heart {
+  position:fixed;
+  bottom:-10px;
+  animation:float 5s linear infinite;
+}
+@keyframes float {
+  to { transform:translateY(-100vh); opacity:0; }
+}
+
+/* grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  max-width: 1000px;
+  margin: 40px auto;
+}
+
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+/* flip card */
+.card {
+  width: 100%;
+  height: 260px;
+  perspective: 1000px;
+  padding: 10px;              /* 👈 THIS CREATES GAP */
+  box-sizing: border-box;
+}
+.card-inner {
+  position:relative;
+  width:100%;
+  height:100%;
+  transform-style:preserve-3d;
+  transition:0.8s;
+
+  background:white;
+  border-radius:15px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.2);
+}
+.card.flip .card-inner {
+  transform:rotateY(180deg);
+}
+.card-front, .card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 15px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.card-front {
+  background: white;
+  color: #ff4d6d;
+  font-size: 16px;
+  text-align: center;
+
+  display: flex;              /* NEW */
+  align-items: center;        /* vertical center */
+  justify-content: center;    /* horizontal center */
+
+  padding: 20px;
+}
+.card-front {
+  line-height: 1.4;
+}
+.card-back {
+  transform:rotateY(180deg);
+}
+.card-back img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* fills properly */
+  border-radius: 15px;
+}
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .card {
+    height: 250px;
+  }
+}
+/* letter */
+.letter {
+  max-width:600px;
+  margin:auto;
+  background:rgba(255,255,255,0.7);
+  padding:30px;
+  border-radius:20px;
+  color:#b30059; /* FIXED TEXT COLOR */
+  font-size:18px;
+  line-height:1.6;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+#loveText {
+  color:#b30059;
+  text-shadow: 0 0 5px #fff, 0 0 10px #ff66a3;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 💖 TITLE -->
+<div id="title" class="page active">
+  <h1>Buu & Mamma’s 💖</h1>
+  <h2>Love Journey</h2>
+  <button onclick="go('lock')">Start 💖</button>
+</div>
+
+<!-- 🔐 PASSWORD -->
+<div id="lock" class="page">
+  <h2>Enter Our Secret Password 💖</h2>
+  <input type="password" id="pass" maxlength="4" placeholder="••••">
+  <br>
+  <button onclick="check()">Enter</button>
+</div>
+
+<!-- 💞 HOME -->
+<div id="home" class="page">
+  <h1>Welcome, my love… 💖 </h1>
+  <h2>Every moment with you feels like magic.
+Come, let’s relive our beautiful journey together…</h2>
+  <button onclick="go('memories')">Enter Love Journey</button>
+</div>
+
+<!-- 📸 MEMORIES -->
+<div id="memories" class="page">
+  <h1>Our Memories 💖</h1>
+  <div class="grid">
+
+<div class="card" onclick="flip(this)"><div class="card-inner">
+<div class="card-front">Our first picture… not just a photo, but the beginning of us.</div>
+<div class="card-back"><img src="photo1.jpg"></div>
+</div></div>
+
+<div class="card" onclick="flip(this)"><div class="card-inner">
+<div class="card-front">We didn’t know in childhood… we would meet like this again.</div>
+<div class="card-back"><img src="photo2.jpg"></div>
+</div></div>
+
+<div class="card" onclick="flip(this)"><div class="card-inner">
+<div class="card-front">That moment… when everything started feeling special.</div>
+<div class="card-back"><img src="photo3.jpg"></div>
+</div></div>
+
+<div class="card" onclick="flip(this)"><div class="card-inner">
+<div class="card-front">My heart already said yes.</div>
+<div class="card-back"><img src="photo4.jpg"></div>
+</div></div>
+
+<div class="card" onclick="flip(this)"><div class="card-inner">
+<div class="card-front">Our silly fights… secretly my favorite memories💖</div>
+<div class="card-back"><img src="photo5.jpg"></div>
+</div></div>
+
+<div class="card" onclick="flip(this)"><div class="card-inner">
+<div class="card-front">You made me happiest.</div>
+<div class="card-back"><img src="photo6.jpg"></div>
+</div></div>
+
+<div class="card" onclick="flip(this)"><div class="card-inner">
+<div class="card-front">Even in silence… I could feel your love.</div>
+<div class="card-back"><img src="photo7.jpg"></div>
+</div></div>
+
+<div class="card" onclick="flip(this)"><div class="card-inner">
+<div class="card-front">Your birthday = my happiness.</div>
+<div class="card-back"><img src="photo8.jpg"></div>
+</div></div>
+
+<div class="card" onclick="flip(this)"><div class="card-inner">
+<div class="card-front">You are my greatest gift.</div>
+<div class="card-back"><img src="photo9.jpg"></div>
+</div></div>
+
+
+  </div>
+
+  <button onclick="go('proposal')">Next 💖</button>
+</div>
+
+<!-- PROPOSAL -->
+<div id="proposal" class="page">
+  <h1>Will You Marry Me? 💍</h1>
+  <button onclick="go('final')">Yes 💖</button>
+  <button onclick="go('noPage')">No 💔</button>
+</div>
+
+<!-- NO -->
+<div id="noPage" class="page">
+  <h1>😭 Please accept 💔</h1>
+  <button onclick="go('proposal')">Go Back 💖</button>
+</div>
+
+<!-- FINAL -->
+<div id="final" class="page">
+  <h1>He Said YES 💖</h1>
+
+  <!-- 🎥 VIDEO -->
+  <div id="videoBox" style="display:none; margin-top:20px; text-align:center;">
+    <video id="proposalVideo" width="350" controls style="border-radius:15px;">
+      <source src="your-video.mp4">
+    </video>
+  </div>
+
+  <!-- 👇 SURPRISE -->
+  <div id="surpriseBtn" style="display:none; margin-top:20px;">
+    <h3>There is another surprise for you 💖</h3>
+    <button onclick="showLetter()">Open 💌</button>
+  </div>
+
+  <!-- 💌 LETTER -->
+  <div class="letter" id="letterBox" style="display:none;">
+    <p id="loveText"></p>
+  </div>
+</div>
+<script>
+
+function go(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+
+  if(id==="final"){
+    startProposalFlow();
+  }
+}
+
+function check(){
+  if(document.getElementById('pass').value==="2217"){
+    go('home');
+  } else alert("Wrong Password 💔");
+}
+
+let openedCard=null;
+function flip(card){
+  if(openedCard && openedCard!==card){
+    openedCard.classList.remove("flip");
+  }
+  card.classList.toggle("flip");
+  openedCard=card;
+}
+
+function startProposalFlow(){
+  let videoBox = document.getElementById("videoBox");
+  let video = document.getElementById("proposalVideo");
+
+  videoBox.style.display = "block";
+  video.currentTime = 0;
+
+  video.play().catch(()=>{});
+
+  video.addEventListener("ended", function(){
+    document.getElementById("surpriseBtn").style.display = "block";
+  });
+}
+
+let message = `I don’t even know where to start… because what I feel for you isn’t something small that I can explain in a few words. No matter how much we fought, no matter how many times things got complicated between us… one thing never changed — my heart kept choosing you.
+
+Even when I tried to be strong, even when I thought of moving on… I couldn’t. It’s always been you.
+
+I know we’re not perfect. I know we’ve had misunderstandings, silence, and moments we didn’t handle well. But even in all of that, my feelings for you stayed real. They never faded.
+
+I don’t want a perfect love story… I just want our story — with all its flaws, with all its emotions, but also with honesty, care, and effort.
+
+When I think about my future, I see you in it. Not just in happy moments, but in every part of life. That’s how deeply you matter to me.
+
+I’m not here to force anything or rush you. I just wanted to be honest and tell you what I’ve been holding in my heart for so long.
+
+I love you. Truly, deeply, endlessly.
+
+And if there is even a small part of you that still feels something for me… I’m here, ready to rebuild, restart, and make it better than before.
+
+But even if you need time or space… I’ll understand and respect that too.
+
+I just didn’t want to stay silent and let this moment pass without telling you how much you mean to me.
+
+Forever yours 💖
+— Buu💖`;
+
+let index = 0;
+
+function showLetter(){
+  document.getElementById("letterBox").style.display="block";
+  document.getElementById("loveText").innerHTML="";
+  index=0;
+  typeLetter();
+}
+
+function typeLetter(){
+  if(index<message.length){
+    document.getElementById("loveText").innerHTML+=message.charAt(index);
+    index++;
+    setTimeout(typeLetter,30);
+  }
+}
+
+/* hearts */
+setInterval(()=>{
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="💖";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=(20+Math.random()*20)+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),5000);
+},300);
+
+</script>
+
+</body>
+</html>
